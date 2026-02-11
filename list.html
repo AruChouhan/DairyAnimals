@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Animals - Animal Kingdom</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Animal Kingdom</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="list.html" class="active">All Animals</a>
+            <a href="about.html">About</a>
+        </div>
+        <div class="hamburger">☰</div>
+    </nav>
+
+    <div class="header-spacer" style="height: 80px;"></div>
+
+    <section class="section">
+        <div class="text-center mb-2">
+            <h1><span id="page-title">All Animals</span></h1>
+            <p>Discover creatures big and small.</p>
+            <div style="margin-top: 1rem;">
+                <!-- Future improvement: Add interactive filter buttons here -->
+                <a href="list.html" class="btn" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Show All</a>
+            </div>
+        </div>
+
+        <div id="list-container" class="featured-grid">
+            <!-- Content loaded via JS -->
+        </div>
+    </section>
+
+    <footer>
+        <h3>Animal Kingdom</h3>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="about.html">About</a>
+        </div>
+        <p>&copy; 2026 Animal Kingdom. All rights reserved.</p>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>

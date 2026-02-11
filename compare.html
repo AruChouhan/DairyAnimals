@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Breeds - DairyBreeds</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <a href="https://www.enam.gov.in/" target="_blank">Market Rates (e-NAM)</a>
+        <a href="https://mkisan.gov.in/" target="_blank">Farmer Login</a>
+    </div>
+
+    <!-- NAV -->
+    <div class="navbar-container">
+        <nav class="navbar">
+            <a href="index.html" class="logo">MIDWEST <span>Dairy</span></a>
+            <button class="hamburger"><i class="fas fa-bars"></i></button>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="breeds.html">Breeds</a>
+                <a href="care.html">Farm Life</a>
+                <a href="compare.html" style="color:var(--primary);">Compare</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </nav>
+    </div>
+
+    <div class="container" style="text-align:center; padding-top:2rem;">
+        <h1 style="color:var(--primary);">Compare Performance</h1>
+        <p style="color:#666; max-width:600px; margin:0 auto 2rem;">Select any two breeds to compare their lactation
+            yield, fat percentage, and calving intervals side-by-side.</p>
+
+        <div
+            style="background:var(--light-bg); padding:2rem; border-radius:20px; border:1px solid #ddd; max-width:800px; margin:0 auto;">
+            <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap; margin-bottom:2rem;">
+                <select id="breed1" style="padding:10px 20px; border-radius:10px; border:1px solid #ccc;"></select>
+                <span style="font-weight:700; color:var(--primary); align-self:center;">VS</span>
+                <select id="breed2" style="padding:10px 20px; border-radius:10px; border:1px solid #ccc;"></select>
+            </div>
+
+            <button id="compare-btn" class="btn btn-primary">Compare Now</button>
+        </div>
+
+        <div id="comparison-result" style="margin-top:3rem; display:none;">
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:2rem; align-items:start;">
+                <!-- Result 1 -->
+                <div class="govt-box" id="res1" style="border-left-color:var(--accent);"></div>
+                <!-- Result 2 -->
+                <div class="govt-box" id="res2" style="border-left-color:var(--link);"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-cols">
+            <div>
+                <div class="logo" style="font-size:1.5rem;">MIDWEST <span>Dairy</span></div>
+                <p style="font-size:0.9rem; color:#666; margin-top:1rem;">Your trusted partner in modern dairy farming.
+                </p>
+            </div>
+            <div>
+                <div class="f-title">Quick Links</div>
+                <a href="breeds.html">All Breeds</a>
+                <a href="care.html">Farm Life</a>
+                <a href="compare.html">Comparison Tool</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <div>
+                <div class="f-title">Resources</div>
+                <a href="http://agritech.tnau.ac.in/" target="_blank">TNAU Agritech</a>
+                <a href="https://www.nddb.coop/" target="_blank">NDDB India</a>
+                <a href="https://icar.org.in/" target="_blank">ICAR</a>
+                <a href="https://www.midwestdairy.com/" target="_blank">Midwest Dairy</a>
+            </div>
+            <div>
+                <div class="f-title">Legal</div>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Use</a>
+            </div>
+        </div>
+        <div
+            style="text-align:center; margin-top:3rem; padding-top:2rem; border-top:1px solid #e9ecef; font-size:0.85rem; color:#999;">
+            &copy; 2026 DairyBreeds India.
+        </div>
+    </footer>
+
+    <script type="module">
+        import breeds from './data.js';
+
+        const s1 = document.getElementById('breed1');
+        const s2 = document.getElementById('breed2');
+        const btn = document.getElementById('compare-btn');
+        const resContainer = document.getElementById('comparison-result');
+
+        // Populate Selects
+        breeds.forEach(b => {
+            const opt = `<option value="${b.id}">${b.name} (${b.type})</option>`;
+            s1.innerHTML += opt;
+            s2.innerHTML += opt;
+        });
+
+        // Default different selection
+        if (breeds.length > 1) s2.selectedIndex = 1;
+
+        btn.addEventListener('click', () => {
+            const b1 = breeds.find(b => b.id == s1.value);
+            const b2 = breeds.find(b => b.id == s2.value);
+
+            renderCard(b1, 'res1');
+            renderCard(b2, 'res2');
+            resContainer.style.display = 'block';
+        });
+
+        function renderCard(breed, elemId) {
+            const el = document.getElementById(elemId);
+            el.innerHTML = `
+                <img src="${breed.image}" style="height:200px; width:100%; object-fit:cover; border-radius:10px; margin-bottom:1rem;">
+                <h2 style="color:var(--primary);">${breed.name}</h2>
+                <div style="text-align:left; margin-top:1rem;">
+                    <p><strong>Yield:</strong> ${breed.yield}</p>
+                    <p><strong>Fat:</strong> ${breed.fat}%</p>
+                    <p><strong>Lactation:</strong> ${breed.lactationPeriod || '--'}</p>
+                    <p><strong>Calving Interval:</strong> ${breed.calvingInterval || '--'}</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+
+</html>

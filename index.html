@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DairyBreeds India - The Complete Farmer's Guide</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- LOADER -->
+    <div id="milk-loader">
+        <div class="cow-shape">
+            <div class="milk-fill" id="fill-anim"></div>
+        </div>
+        <div class="loader-text">LOADING...</div>
+    </div>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <a href="https://www.enam.gov.in/" target="_blank">Market Rates (e-NAM)</a>
+        <a href="https://mkisan.gov.in/" target="_blank">Farmer Login</a>
+    </div>
+
+    <!-- NAV -->
+    <div class="navbar-container">
+        <nav class="navbar">
+            <a href="index.html" class="logo">MIDWEST <span>Dairy</span></a>
+            <button class="hamburger"><i class="fas fa-bars"></i></button>
+            <div class="nav-links">
+                <a href="index.html" style="color:var(--primary);">Home</a>
+                <a href="breeds.html">Breeds</a>
+                <a href="care.html">Farm Life</a>
+                <a href="compare.html">Compare</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="container"
+            style="padding:0; display:grid; grid-template-columns: 1fr 1fr; gap:4rem; align-items:center;">
+            <div class="hero-content">
+                <h5 style="color:var(--accent); font-weight:800; letter-spacing:2px; margin-bottom:10px;">INDIA'S #1
+                    LIVESTOCK PORTAL</h5>
+                <h1>EMPOWERING <br> DAIRY FARMERS</h1>
+                <p>Access technical data on 50+ indigenous breeds, scientific management practices, and government
+                    subsidies.</p>
+                <div style="margin-top:2rem;">
+                    <a href="breeds.html" class="btn btn-primary">Find Breeds</a>
+                    <a href="care.html" class="btn btn-secondary">Farm Guide</a>
+                </div>
+            </div>
+            <div>
+                <img src="https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=800&q=80"
+                    style="border-radius:30px 0 30px 0; box-shadow: 0 20px 50px rgba(0,0,0,0.1);">
+            </div>
+        </div>
+
+        <!-- Wave Divider -->
+        <div class="wave-divider">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
+                preserveAspectRatio="none">
+                <path
+                    d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
+                    class="shape-fill"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- CATEGORY STRIP (Floating) -->
+    <div class="category-strip">
+        <a href="breeds.html?type=cow" class="cat-item">
+            <div class="cat-icon"><i class="fas fa-cow"></i></div>
+            <div class="cat-name">Cattle</div>
+        </a>
+        <a href="breeds.html?type=buffalo" class="cat-item">
+            <div class="cat-icon"><i class="fas fa-hippo"></i></div> <!-- closest to buffalo -->
+            <div class="cat-name">Buffalo</div>
+        </a>
+        <a href="breeds.html?type=goat" class="cat-item">
+            <div class="cat-icon"><i class="fas fa-horse-head"></i></div> <!-- Goat/Sheep -->
+            <div class="cat-name">Goat/Sheep</div>
+        </a>
+        <a href="breeds.html?type=camel" class="cat-item">
+            <div class="cat-icon"><i class="fas fa-paw"></i></div>
+            <div class="cat-name">Camel</div>
+        </a>
+    </div>
+
+    <!-- BREED SPOTLIGHT (Gir vs Murrah) -->
+    <section class="container">
+        <div class="section-head">
+            <h2>Elite Yielders Spotlight</h2>
+            <p>Comparing the titans of Indian Dairy</p>
+        </div>
+
+        <div class="spotlight-grid">
+            <!-- Gir -->
+            <div class="spot-card">
+                <div class="spot-img">
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Gir_cow_at_a_dairy_farm_in_India.jpg/800px-Gir_cow_at_a_dairy_farm_in_India.jpg">
+                </div>
+                <div class="spot-info">
+                    <h3 style="color:var(--primary);">Gir (Cattle)</h3>
+                    <p style="color:#666; font-size:0.9rem; margin-bottom:1rem;">The pride of Gujarat. Highly disease
+                        resistant with A2 milk production.</p>
+                    <div style="display:flex; gap:1rem;">
+                        <div><strong>2000 L</strong><br><small>Avg Yield</small></div>
+                        <div><strong>5.0%</strong><br><small>Avg Fat</small></div>
+                    </div>
+                    <a href="details.html?id=101" class="btn btn-secondary"
+                        style="margin:1.5rem 0 0 0; display:block; text-align:center;">View Specs</a>
+                </div>
+            </div>
+
+            <!-- Murrah -->
+            <div class="spot-card">
+                <div class="spot-img">
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Murrah_buffalo.jpg/640px-Murrah_buffalo.jpg">
+                </div>
+                <div class="spot-info">
+                    <h3 style="color:var(--primary);">Murrah (Buffalo)</h3>
+                    <p style="color:#666; font-size:0.9rem; margin-bottom:1rem;">The 'Black Gold' of India. Unmatched
+                        fat percentage and high yield.</p>
+                    <div style="display:flex; gap:1rem;">
+                        <div><strong>2500 L</strong><br><small>Avg Yield</small></div>
+                        <div><strong>8.0%</strong><br><small>Avg Fat</small></div>
+                    </div>
+                    <a href="details.html?id=201" class="btn btn-secondary"
+                        style="margin:1.5rem 0 0 0; display:block; text-align:center;">View Specs</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FARM MANAGEMENT ICONS -->
+    <section style="background:var(--light-bg); padding:5rem 0;">
+        <div class="container" style="padding:0 5%;">
+            <div class="section-head">
+                <h2>Farm Management</h2>
+                <p>Scientific practices for maximum profitability</p>
+            </div>
+
+            <div class="farm-grid">
+                <div class="farm-card">
+                    <div class="farm-icon-circle"><i class="fas fa-apple-alt"></i></div>
+                    <h4>Nutrition & Feed</h4>
+                    <p style="color:#666; font-size:0.9rem; margin:1rem 0;">Balanced ration formulation, green fodder
+                        management, and silage making.</p>
+                    <a href="care.html" style="color:var(--link); font-weight:700;">Read Guide &rarr;</a>
+                </div>
+                <div class="farm-card">
+                    <div class="farm-icon-circle"><i class="fas fa-stethoscope"></i></div>
+                    <h4>Health & Disease</h4>
+                    <p style="color:#666; font-size:0.9rem; margin:1rem 0;">Vaccination schedules, mastitis control, and
+                        deworming protocols.</p>
+                    <a href="care.html" style="color:var(--link); font-weight:700;">Read Guide &rarr;</a>
+                </div>
+                <div class="farm-card">
+                    <div class="farm-icon-circle"><i class="fas fa-home"></i></div>
+                    <h4>Housing & Sheds</h4>
+                    <p style="color:#666; font-size:0.9rem; margin:1rem 0;">Loose housing systems, heat stress
+                        management, and hygiene.</p>
+                    <a href="care.html" style="color:var(--link); font-weight:700;">Read Guide &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GOVT SCHEMES & FEATURED -->
+    <section class="container" id="schemes">
+        <div style="display:grid; grid-template-columns: 1fr 300px; gap: 4rem;">
+
+            <!-- Left: Featured Breeds -->
+            <div>
+                <div class="section-head" style="text-align:left;">
+                    <h2>Trending Breeds</h2>
+                </div>
+                <div id="featured-breeds" class="breed-grid" style="grid-template-columns: 1fr 1fr;">
+                    <!-- JS Populates -->
+                </div>
+            </div>
+
+            <!-- Right: Govt Sidebar -->
+            <div>
+                <h4 style="color:var(--primary); margin-bottom:1.5rem; text-transform:uppercase;">Government Schemes
+                </h4>
+
+                <div class="govt-box">
+                    <h5>Rashtriya Gokul Mission</h5>
+                    <p style="font-size:0.8rem; color:#666;">Conservation of indigenous bovine breeds.</p>
+                    <a href="https://dahd.nic.in/schemes/rashtriya-gokul-mission" target="_blank"
+                        style="font-size:0.8rem; color:var(--link); font-weight:700;">View Details &rarr;</a>
+                </div>
+
+                <div class="govt-box">
+                    <h5>Kisan Credit Card (Animal Husbandry)</h5>
+                    <p style="font-size:0.8rem; color:#666;">Working capital loans for dairy farmers.</p>
+                    <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=1894902" target="_blank"
+                        style="font-size:0.8rem; color:var(--link); font-weight:700;">Check Eligibility &rarr;</a>
+                </div>
+
+                <div class="govt-box">
+                    <h5>National Livestock Mission</h5>
+                    <p style="font-size:0.8rem; color:#666;">Subsidies for fodder development.</p>
+                    <a href="https://nlm.udyamimitra.in/" target="_blank"
+                        style="font-size:0.8rem; color:var(--link); font-weight:700;">Apply Now &rarr;</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-cols">
+            <div>
+                <div class="logo" style="font-size:1.5rem;">MIDWEST <span>Dairy</span></div>
+                <p style="font-size:0.9rem; color:#666; margin-top:1rem;">Your trusted partner in modern dairy farming.
+                </p>
+            </div>
+            <div>
+                <div class="f-title">Quick Links</div>
+                <a href="breeds.html">All Breeds</a>
+                <a href="care.html">Farm Life</a>
+                <a href="compare.html">Comparison Tool</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <div>
+                <div class="f-title">Resources</div>
+                <a href="http://agritech.tnau.ac.in/" target="_blank">TNAU Agritech</a>
+                <a href="https://www.nddb.coop/" target="_blank">NDDB India</a>
+                <a href="https://icar.org.in/" target="_blank">ICAR</a>
+                <a href="https://www.midwestdairy.com/" target="_blank">Midwest Dairy</a>
+            </div>
+            <div>
+                <div class="f-title">Legal</div>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Use</a>
+            </div>
+        </div>
+        <div
+            style="text-align:center; margin-top:3rem; padding-top:2rem; border-top:1px solid #e9ecef; font-size:0.85rem; color:#999;">
+            &copy; 2026 DairyBreeds India.
+        </div>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+    <script>
+        window.onload = function () {
+            setTimeout(() => {
+                document.getElementById('fill-anim').style.height = '100%';
+                setTimeout(() => {
+                    document.getElementById('milk-loader').style.opacity = '0';
+                    setTimeout(() => document.getElementById('milk-loader').remove(), 500);
+                }, 2500);
+            }, 100);
+        }
+    </script>
+</body>
+
+</html>

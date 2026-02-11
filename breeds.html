@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breed Database - DairyBreeds</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <a href="https://www.enam.gov.in/" target="_blank">Market Rates (e-NAM)</a>
+        <a href="https://mkisan.gov.in/" target="_blank">Farmer Login</a>
+    </div>
+
+    <!-- NAV -->
+    <div class="navbar-container">
+        <nav class="navbar">
+            <a href="index.html" class="logo">MIDWEST <span>Dairy</span></a>
+            <button class="hamburger"><i class="fas fa-bars"></i></button>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="breeds.html" style="color:var(--primary);">Breeds</a>
+                <a href="care.html">Farm Life</a>
+                <a href="compare.html">Compare</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </nav>
+    </div>
+
+    <div class="container" style="padding-top:2rem;">
+
+        <div
+            style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:2rem;">
+            <div>
+                <h1 style="color:var(--primary);">Livestock Database</h1>
+                <p style="color:#666;">Registered indigenous breeds catalogue</p>
+            </div>
+
+            <div>
+                <label style="font-weight:600; margin-right:10px;">Filter By:</label>
+                <select id="type-filter"
+                    style="padding:10px 20px; border-radius:50px; border:1px solid #ddd; outline:none; font-family:inherit;">
+                    <option value="all">All Categories</option>
+                    <option value="cow">Cattle (Bos indicus)</option>
+                    <option value="buffalo">Buffalo (Bubalus bubalis)</option>
+                    <option value="goat">Goat (Capra hircus)</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="breeds-container" class="breed-grid">
+            <!-- JS Populates -->
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-cols">
+            <div>
+                <div class="logo" style="font-size:1.5rem;">MIDWEST <span>Dairy</span></div>
+                <p style="font-size:0.9rem; color:#666; margin-top:1rem;">Your trusted partner in modern dairy farming.
+                </p>
+            </div>
+            <div>
+                <div class="f-title">Quick Links</div>
+                <a href="breeds.html">All Breeds</a>
+                <a href="care.html">Farm Life</a>
+                <a href="compare.html">Comparison Tool</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <div>
+                <div class="f-title">Resources</div>
+                <a href="http://agritech.tnau.ac.in/" target="_blank">TNAU Agritech</a>
+                <a href="https://www.nddb.coop/" target="_blank">NDDB India</a>
+                <a href="https://icar.org.in/" target="_blank">ICAR</a>
+                <a href="https://www.midwestdairy.com/" target="_blank">Midwest Dairy</a>
+            </div>
+            <div>
+                <div class="f-title">Legal</div>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Use</a>
+            </div>
+        </div>
+        <div
+            style="text-align:center; margin-top:3rem; padding-top:2rem; border-top:1px solid #e9ecef; font-size:0.85rem; color:#999;">
+            &copy; 2026 DairyBreeds India.
+        </div>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+    <script type="module">
+        import breeds from './data.js';
+
+        const container = document.getElementById('breeds-container');
+        const filter = document.getElementById('type-filter');
+
+        // Check URL for filter
+        const params = new URLSearchParams(window.location.search);
+        const urlType = params.get('type');
+        if (urlType) {
+            filter.value = urlType;
+            render(urlType);
+        } else {
+            render('all');
+        }
+
+        filter.addEventListener('change', (e) => {
+            render(e.target.value);
+        });
+
+        function render(type) {
+            container.innerHTML = '';
+            const filtered = type === 'all' ? breeds : breeds.filter(b => b.type === type);
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#666;">No breeds found in this category.</p>';
+                return;
+            }
+
+            filtered.forEach(breed => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-img">
+                        <img src="${breed.image}" alt="${breed.name}">
+                    </div>
+                    <div class="card-body">
+                        <span style="background:var(--accent); color:white; padding:4px 10px; border-radius:4px; font-size:0.7rem; text-transform:uppercase; font-weight:700;">${breed.type}</span>
+                        <h3 style="color:var(--primary); margin:0.5rem 0;">${breed.name}</h3>
+                        <p style="color:#666; font-size:0.9rem; margin-bottom:1rem;">Values: ${breed.yield}</p>
+                        <a href="details.html?id=${breed.id}" style="color:var(--link); font-weight:700;">View Specs &rarr;</a>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+    </script>
+</body>
+
+</html>

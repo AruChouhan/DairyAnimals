@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breed Detail - DairyBreeds</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <a href="https://www.enam.gov.in/" target="_blank">Market Rates (e-NAM)</a>
+        <a href="https://mkisan.gov.in/" target="_blank">Farmer Login</a>
+    </div>
+
+    <!-- NAV -->
+    <div class="navbar-container">
+        <nav class="navbar">
+            <a href="index.html" class="logo">MIDWEST <span>Dairy</span></a>
+            <button class="hamburger"><i class="fas fa-bars"></i></button>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="breeds.html">Breeds</a>
+                <a href="care.html">Farm Life</a>
+                <a href="compare.html">Compare</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </nav>
+    </div>
+
+    <div class="container" style="padding-top:2rem;">
+        <a href="breeds.html" style="color:#666; font-size:0.9rem;">&larr; Back to Database</a>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:4rem; margin-top:2rem; align-items:start;">
+            <!-- Left: Stats -->
+            <div>
+                <img id="breed-img" src="" style="border-radius:10px; margin-bottom:2rem; width:100%;">
+
+                <h3
+                    style="color:var(--primary); border-bottom:2px solid var(--accent); padding-bottom:10px; margin-bottom:1.5rem;">
+                    Technical Parameters</h3>
+
+                <div class="spec-row">
+                    <span>Lactation Yield</span>
+                    <strong id="stat-yield">--</strong>
+                </div>
+                <div class="spec-row">
+                    <span>Lactation Period</span>
+                    <strong id="stat-lac">--</strong>
+                </div>
+                <div class="spec-row">
+                    <span>Calving Interval</span>
+                    <strong id="stat-calv">--</strong>
+                </div>
+                <div class="spec-row">
+                    <span>First Calving Age</span>
+                    <strong id="stat-age">--</strong>
+                </div>
+                <div class="spec-row">
+                    <span>Fat %</span>
+                    <strong id="stat-fat">--</strong>
+                </div>
+
+                <style>
+                    .spec-row {
+                        display: flex;
+                        justify-content: space-between;
+                        padding: 12px 0;
+                        border-bottom: 1px solid #eee;
+                    }
+
+                    .spec-row span {
+                        color: #666;
+                    }
+
+                    .spec-row strong {
+                        color: var(--primary);
+                    }
+                </style>
+            </div>
+
+            <!-- Right: Description -->
+            <div>
+                <h1 id="breed-name" style="font-size:3rem; color:var(--primary); margin-bottom:0.5rem;">Breed Name</h1>
+                <p id="stat-origin" style="color:var(--accent); font-weight:700; margin-bottom:2rem;">Origin</p>
+
+                <div
+                    style="background:#f8f9fa; padding:2rem; border-radius:10px; border-left:4px solid var(--primary);">
+                    <h4 style="margin-bottom:1rem;">Breed Characteristics</h4>
+                    <p id="breed-desc" style="line-height:1.8; color:#444;">
+                        Desc...
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-cols">
+            <div>
+                <div class="logo" style="font-size:1.5rem;">MIDWEST <span>Dairy</span></div>
+                <p style="font-size:0.9rem; color:#666; margin-top:1rem;">Your trusted partner in modern dairy farming.
+                </p>
+            </div>
+            <div>
+                <div class="f-title">Quick Links</div>
+                <a href="breeds.html">All Breeds</a>
+                <a href="care.html">Farm Life</a>
+                <a href="compare.html">Comparison Tool</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <div>
+                <div class="f-title">Resources</div>
+                <a href="http://agritech.tnau.ac.in/" target="_blank">TNAU Agritech</a>
+                <a href="https://www.nddb.coop/" target="_blank">NDDB India</a>
+                <a href="https://icar.org.in/" target="_blank">ICAR</a>
+                <a href="https://www.midwestdairy.com/" target="_blank">Midwest Dairy</a>
+            </div>
+            <div>
+                <div class="f-title">Legal</div>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Use</a>
+            </div>
+        </div>
+        <div
+            style="text-align:center; margin-top:3rem; padding-top:2rem; border-top:1px solid #e9ecef; font-size:0.85rem; color:#999;">
+            &copy; 2026 DairyBreeds India.
+        </div>
+    </footer>
+
+    <!-- Script for Data Populating -->
+    <script type="module">
+        import breeds from './data.js';
+        const params = new URLSearchParams(window.location.search);
+        const id = parseInt(params.get('id'));
+        const breed = breeds.find(b => b.id === id);
+
+        if (breed) {
+            document.getElementById('breed-name').textContent = breed.name;
+            document.getElementById('breed-img').src = breed.image;
+            document.getElementById('stat-origin').textContent = breed.origin;
+            document.getElementById('breed-desc').textContent = breed.desc;
+
+            document.getElementById('stat-yield').textContent = breed.yield;
+            document.getElementById('stat-lac').textContent = breed.lactationPeriod || 'N/A';
+            document.getElementById('stat-calv').textContent = breed.calvingInterval || 'N/A';
+            document.getElementById('stat-age').textContent = breed.firstCalving || 'N/A';
+            document.getElementById('stat-fat').textContent = breed.fat + '%';
+        }
+    </script>
+</body>
+
+</html>
